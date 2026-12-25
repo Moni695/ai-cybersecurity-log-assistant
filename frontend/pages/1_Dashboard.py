@@ -43,7 +43,7 @@ bar_c1, bar_c2, bar_c3, bar_c4 = st.columns([2.2, 1.0, 1.0, 1.0])
 with bar_c1:
     dataset_id, uploaded_file_id, scope_label = select_analysis_scope(client, "dash")
 with bar_c2:
-    st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
+    st.markdown("<div class='desktop-spacer'></div>", unsafe_allow_html=True)
     if st.button("⚡ Run ML Analysis", type="primary", use_container_width=True):
         try:
             with st.spinner("Running ML detection & rules..."):
@@ -60,7 +60,7 @@ with bar_c2:
         except Exception as exc:
             st.error(str(exc))
 with bar_c3:
-    st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
+    st.markdown("<div class='desktop-spacer'></div>", unsafe_allow_html=True)
     if st.button("🔗 Correlate Events", use_container_width=True):
         try:
             res_c = client.correlate_incidents(
@@ -71,7 +71,7 @@ with bar_c3:
         except Exception as exc:
             st.error(str(exc))
 with bar_c4:
-    st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
+    st.markdown("<div class='desktop-spacer'></div>", unsafe_allow_html=True)
     st.page_link("pages/3_Log_Explorer.py", label="Upload Logs", icon="📤", use_container_width=True)
 
 try:

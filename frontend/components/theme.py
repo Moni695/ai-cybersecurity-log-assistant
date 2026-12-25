@@ -223,6 +223,7 @@ SOC_CSS = """
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        min-width: 0;
     }
     .prog-track {
         background: #172033;
@@ -258,6 +259,11 @@ SOC_CSS = """
         align-items: center;
         gap: 10px;
         min-width: 0;
+        flex: 1;
+    }
+    .alert-left > div:last-child {
+        min-width: 0;
+        flex: 1;
     }
     .alert-icon {
         width: 32px;
@@ -278,7 +284,7 @@ SOC_CSS = """
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 240px;
+        max-width: 100%;
     }
     .alert-meta {
         font-size: 0.74rem;
@@ -323,13 +329,39 @@ SOC_CSS = """
         background-color: #0c1322 !important;
     }
 
+    .desktop-spacer {
+        height: 26px;
+    }
+
     @media (max-width: 768px) {
         .block-container {
-            padding-left: 0.85rem !important;
-            padding-right: 0.85rem !important;
+            padding-top: 0.75rem !important;
+            padding-left: 0.8rem !important;
+            padding-right: 0.8rem !important;
+        }
+        .desktop-spacer {
+            display: none;
+        }
+        .soc-topbar {
+            padding: 11px 14px;
+            border-radius: 12px;
+        }
+        .soc-title-text h2 {
+            font-size: 1.05rem;
         }
         .kpi-grid {
             grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 10px;
+        }
+        .kpi-value {
+            font-size: 1.25rem;
+        }
+    }
+
+    @media (max-width: 440px) {
+        .kpi-grid {
+            grid-template-columns: 1fr;
         }
     }
 </style>
