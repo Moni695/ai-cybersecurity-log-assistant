@@ -1,0 +1,8 @@
+[Thu Jun 09 06:07:04 2005] [notice] Apache/2.0.49 (Fedora) configured -- resuming normal operations
+[Thu Jun 09 06:07:05 2005] [error] [client 222.166.160.184] Directory index forbidden by rule: /var/www/html/
+[Thu Jun 09 06:07:06 2005] [error] [client 222.166.160.184] Directory index forbidden by rule: /var/www/html/admin/
+[Thu Jun 09 06:07:07 2005] [error] [client 222.166.160.184] Directory index forbidden by rule: /var/www/html/config/
+[Thu Jun 09 06:07:08 2005] [error] [client 222.166.160.184] Directory index forbidden by rule: /var/www/html/backup/
+[Thu Jun 09 06:07:09 2005] [error] [client 222.166.160.184] Directory index forbidden by rule: /var/www/html/private/
+[Thu Jun 09 06:07:10 2005] [error] [client 222.166.160.184] File does not exist: /var/www/html/wp-login.php
+[Thu Jun 09 06:09:15 2005] [error] [client 10.0.0.45] File does not exist: /var/www/html/favicon.ico

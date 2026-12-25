@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Environment Secrets
+.env
+.env.local
+
+# Local Data, Large Archives & Vector Stores (preserve raw data locally, never commit huge logs)
+data/raw/*
+!data/raw/.gitkeep
+data/extracted/*
+!data/extracted/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/metadata/*.db
+data/metadata/*.db-wal
+data/metadata/*.db-shm
+data/metadata/loghub_manifest.json
+data/vector_store/*
+!data/vector_store/.gitkeep
+
+# Generated Models & Reports
+ml_models/*.joblib
+ml_models/*.json
+reports/*.pdf
+reports/*.csv
+!reports/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

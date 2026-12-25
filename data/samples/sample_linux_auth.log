@@ -1,0 +1,8 @@
+Jun 14 15:16:01 combo sshd(pam_unix)[19939]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4  user=root
+Jun 14 15:16:03 combo sshd(pam_unix)[19940]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4  user=root
+Jun 14 15:16:05 combo sshd(pam_unix)[19941]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4  user=admin
+Jun 14 15:16:07 combo sshd(pam_unix)[19942]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4  user=guest
+Jun 14 15:16:09 combo sshd(pam_unix)[19943]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4  user=oracle
+Jun 14 15:16:20 combo sshd(pam_unix)[19945]: session opened for user oracle by (uid=0)
+Jun 14 15:17:01 combo crond(pam_unix)[19950]: session opened for user root by (uid=0)
+Jun 14 15:18:12 combo kernel: Initializing CPU#0

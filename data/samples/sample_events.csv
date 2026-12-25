@@ -1,0 +1,9 @@
+timestamp,hostname,ip_address,username,event_type,severity,status,message
+2026-12-20 09:00:01,web-01,192.168.10.25,alice,auth_success,INFO,200,User alice logged in successfully via SSO
+2026-12-20 09:01:12,web-01,185.220.101.4,admin,auth_failure,WARNING,401,Failed login attempt for admin
+2026-12-20 09:01:18,web-01,185.220.101.4,root,auth_failure,WARNING,401,Failed login attempt for root
+2026-12-20 09:01:24,web-01,185.220.101.4,deploy,auth_failure,WARNING,401,Failed login attempt for deploy
+2026-12-20 09:01:30,web-01,185.220.101.4,backup,auth_failure,WARNING,401,Failed login attempt for backup
+2026-12-20 09:01:36,web-01,185.220.101.4,ubuntu,auth_failure,WARNING,401,Failed login attempt for ubuntu
+2026-12-20 09:01:55,web-01,185.220.101.4,deploy,auth_success,INFO,200,Successful login for deploy after failures
+2026-12-20 09:02:10,web-01,185.220.101.4,deploy,access_denied,ERROR,403,Permission denied accessing /etc/shadow export

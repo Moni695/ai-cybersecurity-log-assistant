@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: cyberlog-api
+    env_file:
+      - .env
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ml_models:/app/ml_models
+      - ./reports:/app/reports
+      - ./knowledge_base:/app/knowledge_base
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  ui:
+    build: .
+    container_name: cyberlog-ui
+    depends_on:
+      - api
+    environment:
+      - API_BASE_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    command: streamlit run frontend/app.py --server.address 0.0.0.0 --server.port 8501
