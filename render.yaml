@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-cybersecurity-log-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-core.txt plotly
+    startCommand: python scripts/run_cloud.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: VECTOR_BACKEND
+        value: tfidf
+      - key: LLM_PROVIDER
+        value: auto
+      - key: API_BASE_URL
+        value: http://127.0.0.1:8000
