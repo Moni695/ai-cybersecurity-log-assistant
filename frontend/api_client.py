@@ -1,14 +1,117 @@
 """Typed HTTP client for communicating between Streamlit frontend and FastAPI backend."""
 
 import os
+import socket
+import sys
+import threading
+import time
+from pathlib import Path
 from typing import Any
 
 import requests
 
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+
+def _is_our_api(base_url: str, timeout: float = 1.5) -> bool:
+    """Verify target URL responds from our CyberLog FastAPI `/health` endpoint."""
+    try:
+        resp = requests.get(f"{base_url.rstrip('/')}/health", timeout=timeout)
+        if resp.status_code != 200:
+            return False
+        data = resp.json()
+        return isinstance(data, dict) and "app_name" in data and "database_connected" in data
+    except Exception:
+        return False
+
+
+def _read_configured_api_url() -> str | None:
+    """Check environment variable or Streamlit Secrets for an explicit external API URL."""
+    env_url = os.getenv("API_BASE_URL", "").strip()
+    if env_url and env_url.rstrip("/") not in {"http://127.0.0.1:8000", "http://localhost:8000"}:
+        return env_url.rstrip("/").removesuffix("/docs")
+
+    try:
+        import streamlit as st
+
+        secret_url = str(st.secrets.get("API_BASE_URL", "")).strip()
+        if secret_url:
+            return secret_url.rstrip("/").removesuffix("/docs")
+    except Exception:
+        pass
+    return None
+
+
+def _launch_embedded_fastapi_impl() -> str:
+    """Start FastAPI in a daemon thread on a free loopback port (for Streamlit Cloud / single-command runs)."""
+    os.environ.setdefault("VECTOR_BACKEND", "tfidf")
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = int(sock.getsockname()[1])
+
+    import uvicorn
+    from app.main import app as fastapi_app
+
+    class _ThreadedUvicornServer(uvicorn.Server):
+        def install_signal_handlers(self) -> None:  # pragma: no cover
+            return
+
+    config = uvicorn.Config(
+        fastapi_app,
+        host="127.0.0.1",
+        port=port,
+        log_level="warning",
+        access_log=False,
+    )
+    server = _ThreadedUvicornServer(config)
+    err_box: list[str] = []
+
+    def _run_server() -> None:
+        try:
+            server.run()
+        except Exception as exc:  # pragma: no cover
+            err_box.append(repr(exc))
+
+    thread = threading.Thread(target=_run_server, daemon=True)
+    thread.start()
+
+    target_url = f"http://127.0.0.1:{port}"
+    deadline = time.monotonic() + 20.0
+    while time.monotonic() < deadline:
+        if err_box:
+            raise RuntimeError(f"Embedded FastAPI crashed on startup: {err_box[0]}")
+        if _is_our_api(target_url, timeout=1.0):
+            return target_url
+        time.sleep(0.25)
+    return target_url
+
+
+try:
+    import streamlit as st
+
+    @st.cache_resource(show_spinner="Starting embedded CyberLog FastAPI backend...")
+    def _get_or_start_embedded_fastapi() -> str:
+        return _launch_embedded_fastapi_impl()
+
+except Exception:
+
+    def _get_or_start_embedded_fastapi() -> str:
+        return _launch_embedded_fastapi_impl()
+
 
 def get_api_base_url() -> str:
-    """Resolve FastAPI base URL from environment or default localhost."""
-    return os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+    """Resolve explicit FastAPI URL, local standalone port 8000, or start embedded FastAPI."""
+    configured = _read_configured_api_url()
+    if configured:
+        return configured
+
+    default_local = "http://127.0.0.1:8000"
+    if _is_our_api(default_local, timeout=1.0):
+        return default_local
+
+    return _get_or_start_embedded_fastapi()
 
 
 class APIClient:
