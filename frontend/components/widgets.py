@@ -63,7 +63,9 @@ def render_sidebar_status(client: APIClient) -> dict[str, Any] | None:
         except Exception as exc:
             st.error("API Offline")
             st.caption(str(exc))
-            st.caption("Run: `python -m uvicorn app.main:app --port 8000`")
+            if st.button("🔄 Retry API", use_container_width=True):
+                st.rerun()
+            st.caption("Local start: `python scripts\\run_all.py`")
             return None
 
 

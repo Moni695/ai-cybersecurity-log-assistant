@@ -14,7 +14,7 @@ if str(ROOT_DIR) not in sys.path:
 from app.db.init_db import init_database
 
 
-def _wait_for_api(url: str, timeout_sec: float = 20.0) -> bool:
+def _wait_for_api(url: str, timeout_sec: float = 45.0) -> bool:
     deadline = time.monotonic() + timeout_sec
     while time.monotonic() < deadline:
         try:

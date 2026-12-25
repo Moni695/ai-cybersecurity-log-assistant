@@ -4,9 +4,6 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import pandas as pd
 from sqlalchemy.orm import Session
 
@@ -198,6 +195,11 @@ def compute_eda_summary(
 
 def export_eda_matplotlib_charts(eda_summary: dict[str, Any], output_dir: Path) -> list[Path]:
     """Render static Matplotlib PNG charts for offline inspection and PDF reports."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     output_dir.mkdir(parents=True, exist_ok=True)
     generated: list[Path] = []
 

@@ -34,7 +34,7 @@ class APIClient:
         return resp.content
 
     def health(self) -> dict[str, Any]:
-        return self._request("GET", "/health", timeout=5.0)
+        return self._request("GET", "/health", timeout=10.0)
 
     def settings_info(self) -> dict[str, Any]:
         return self._request("GET", "/settings/info")
